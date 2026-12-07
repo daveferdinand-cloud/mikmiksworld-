@@ -8,7 +8,7 @@ for(const match of css.matchAll(/url\((assets\/[\w/.-]+)\)/g))files.add(match[1]
 for(const file of files)await access(file);
 await rm('dist',{recursive:true,force:true});
 await mkdir('dist',{recursive:true});
-for(const name of ['index.html','styles.css','js','assets'])await cp(path.join(root,name),path.join(root,'dist',name),{recursive:true});
+for(const name of ['index.html','styles.css','js','assets','manifest.webmanifest','sw.js'])await cp(path.join(root,name),path.join(root,'dist',name),{recursive:true});
 console.log(`Built static app. ${files.size} runtime references checked. No server or personal-data service required.`);
 
 if(process.env.VERCEL_ENV==='preview'){await mkdir('dist/_checks',{recursive:true});await cp('tests/viewport.html','dist/_checks/viewport.html');}

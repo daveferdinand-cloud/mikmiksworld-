@@ -9,9 +9,66 @@
   <title>Mika’s World — A little world. Endless possibilities.</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%237c243e'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-size='44' fill='%23fff8eb' font-family='Georgia'%3Em%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Mika’s World">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
+<!-- BESTIES COUNTDOWN — small elegant counter to Dec 15, 2026 -->
+<style>
+#gwl{background:#fbf7ee;color:#2b2118;font-family:Georgia,'Times New Roman',serif;border-bottom:1px solid #e4d9c3;padding:14px 16px 12px;text-align:center}
+#gwl p{text-align:center !important}
+#gwl .gwl-row{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3.5vw,34px);flex-wrap:wrap;max-width:880px;margin:0 auto}
+#gwl .gwl-avatars{display:flex;align-items:center}
+#gwl .gwl-av{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid #c9a24b;box-shadow:0 2px 6px rgba(60,40,10,.25);background:#fff}
+#gwl .gwl-av+.gwl-av{margin-left:-12px}
+#gwl .gwl-head{min-width:150px}
+#gwl .gwl-title{margin:0;font-size:19px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#43301a}
+#gwl .gwl-title span{color:#b3862c}
+#gwl .gwl-date{margin:3px 0 0;font-size:12.5px;font-style:italic;color:#8a7350;letter-spacing:.04em}
+#gwl .gwl-units{display:flex;gap:clamp(10px,2.4vw,20px);align-items:baseline}
+#gwl .gwl-unit{text-align:center;min-width:44px}
+#gwl .gwl-num{font-size:24px;font-weight:700;line-height:1;color:#2b2118;font-variant-numeric:tabular-nums}
+#gwl .gwl-lab{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#a08755;margin-top:3px;font-family:system-ui,-apple-system,sans-serif;font-weight:700}
+#gwl .gwl-sep{font-size:20px;color:#c9a24b;align-self:center}
+</style>
+<section id="gwl" aria-label="Besties countdown to December 15">
+  <div class="gwl-row">
+    <div class="gwl-avatars">
+      <img class="gwl-av" src="assets/spot-kensie.webp" alt="Kensie">
+      <img class="gwl-av" src="assets/spot-charli.webp" alt="Charli">
+      <img class="gwl-av" src="assets/spot-mika-face.webp" alt="Mika">
+    </div>
+    <div class="gwl-head">
+      <h2 class="gwl-title">Besties <span>Countdown</span></h2>
+      <p class="gwl-date">December 15 — all three together</p>
+    </div>
+    <div class="gwl-units" role="timer" aria-label="Time remaining">
+      <div class="gwl-unit"><div class="gwl-num" id="gwl-d">–</div><div class="gwl-lab">Sleeps</div></div>
+      <div class="gwl-sep">·</div>
+      <div class="gwl-unit"><div class="gwl-num" id="gwl-h">–</div><div class="gwl-lab">Hours</div></div>
+      <div class="gwl-sep">·</div>
+      <div class="gwl-unit"><div class="gwl-num" id="gwl-m">–</div><div class="gwl-lab">Minutes</div></div>
+      <div class="gwl-sep">·</div>
+      <div class="gwl-unit"><div class="gwl-num" id="gwl-s">–</div><div class="gwl-lab">Seconds</div></div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){var target=new Date("2026-12-15T00:00:00-05:00").getTime();
+function pad(n){return String(n).padStart(2,"0")}
+function tick(){var diff=target-Date.now();
+  if(diff<=0){document.getElementById("gwl-d").textContent="0";document.getElementById("gwl-h").textContent="00";document.getElementById("gwl-m").textContent="00";document.getElementById("gwl-s").textContent="00";return}
+  var d=Math.floor(diff/86400000),h=Math.floor(diff/3600000)%24,m=Math.floor(diff/60000)%60,sec=Math.floor(diff/1000)%60;
+  document.getElementById("gwl-d").textContent=d;document.getElementById("gwl-h").textContent=pad(h);document.getElementById("gwl-m").textContent=pad(m);document.getElementById("gwl-s").textContent=pad(sec);
+  setTimeout(tick,1000)}
+tick()})();
+</script>
+
   <a class="skip-link" href="#main">Skip to the good part</a>
   <header class="site-header">
     <a class="wordmark" href="#home" aria-label="Mika’s World home"><span class="mark">m<span>✳</span></span><span>Mika’s World<small>made of everything I love</small></span></a>
@@ -25,5 +82,12 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <dialog id="detail-dialog"><button class="dialog-close" aria-label="Close dialog">✕</button><div id="dialog-body"></div></dialog>
   <noscript>This creative world needs JavaScript enabled to open its rooms and save your work.</noscript>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/sw.js').catch(function () {});
+      });
+    }
+  </script>
 </body>
 </html>
